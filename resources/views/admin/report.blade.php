@@ -9,6 +9,24 @@
 
     <div class="d-flex justify-content-between align-items-center mb-4">
 
+    
+
+    <div class="d-flex gap-2">
+
+        <a href="{{ route('admin.programs.show', $report->program_id) }}"
+            class="btn btn-outline-secondary">
+            Back
+        </a>
+
+        <a href="{{ route('admin.reports.download', $report->id) }}"
+            class="btn btn-primary">
+            Download PDF
+        </a>
+
+    </div>
+
+</div>
+
         <div>
             <h2>AI Feedback Report</h2>
             <p class="text-muted mb-0">

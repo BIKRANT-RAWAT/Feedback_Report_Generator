@@ -83,6 +83,12 @@ Route::middleware(['auth', 'admin'])
             [ReportController::class, 'show']
         )->name('reports.show');
 
+        // Download PDF report
+        Route::get(
+            '/reports/{report}/download',
+            [ReportController::class, 'download']
+        )->name('reports.download');
+
     });
 
 

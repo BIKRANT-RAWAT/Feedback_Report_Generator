@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use RuntimeException;
 use Throwable;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class ReportController extends Controller
 {
@@ -61,4 +62,26 @@ class ReportController extends Controller
 
         return view('admin.report', compact('report'));
     }
+
+    // Download the generated report as PDF
+public function download(Report $report)
+{
+    $report->load('program');
+
+    $pdf = Pdf::loadView('admin.report-pdf', [
+        'report' => $report,
+        'data' => $report->report_data,
+        'program' => $report->program,
+    ]);
+
+    $pdf->setPaper('A4', 'portrait');
+
+    $filename = 'Feedback_Report_'
+        . $report->program->id
+        . '_'
+        . $report->id
+        . '.pdf';
+
+    return $pdf->download($filename);
+}
 }
