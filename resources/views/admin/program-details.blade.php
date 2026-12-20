@@ -117,18 +117,40 @@
     @endforelse
 
     {{-- Report Generation Placeholder --}}
-    <div class="card shadow-sm mt-4">
-        <div class="card-body p-4">
+    {{-- AI Report Generation --}}
+<div class="card shadow-sm mt-4">
+    <div class="card-body p-4">
 
-            <h5>AI Feedback Report</h5>
+        <h5>AI Feedback Report</h5>
 
-            <p class="text-muted mb-0">
-                AI-powered feedback analysis and PDF report generation
-                will be available in the next development stage.
-            </p>
+        <p class="text-muted">
+            Generate an AI-powered analysis of employee feedback
+            using Google Gemini.
+        </p>
 
-        </div>
+        @if ($program->feedbacks_count > 0)
+
+            <form method="POST"
+                action="{{ route('admin.programs.reports.generate', $program->id) }}">
+
+                @csrf
+
+                <button type="submit" class="btn btn-primary">
+                    Generate AI Report
+                </button>
+
+            </form>
+
+        @else
+
+            <button class="btn btn-secondary" disabled>
+                No Feedback Available
+            </button>
+
+        @endif
+
     </div>
+</div>
 
 </div>
 

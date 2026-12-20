@@ -3,7 +3,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\FeedbackController;
-
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\Auth\EmployeeAuthController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\ProgramController;
@@ -71,7 +71,21 @@ Route::middleware(['auth', 'admin'])
         Route::get('/programs/{program}', [ProgramController::class, 'showAdmin'])
             ->name('programs.show');
 
+        // Generate AI feedback report
+        Route::post(
+         '/programs/{program}/reports',
+            [ReportController::class, 'generate']
+        )->name('programs.reports.generate');
+
+        // Display generated report
+        Route::get(
+            '/reports/{report}',
+            [ReportController::class, 'show']
+        )->name('reports.show');
+
     });
+
+
 
 // Logout for both employee and admin
 Route::post('/logout', [EmployeeAuthController::class, 'logout'])
