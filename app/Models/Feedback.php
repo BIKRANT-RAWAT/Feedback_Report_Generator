@@ -1,4 +1,3 @@
-
 <?php
 
 namespace App\Models;
@@ -8,6 +7,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Feedback extends Model
 {
+    // Explicitly specify the database table name
+    protected $table = 'feedbacks';
+
     protected $fillable = [
         'user_id',
         'program_id',

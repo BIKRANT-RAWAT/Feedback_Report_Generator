@@ -2,11 +2,11 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\FeedbackController;
 
 use App\Http\Controllers\Auth\EmployeeAuthController;
 use App\Http\Controllers\Auth\AdminAuthController;
-use App\Http\Controllers\EmployeeController;
-use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ProgramController;
 
 // Main landing page
 Route::get('/', function () {
@@ -40,18 +40,38 @@ Route::post('/admin/login', [AdminAuthController::class, 'login'])
 // Employee protected routes
 Route::middleware(['auth', 'employee'])->group(function () {
 
-    Route::get('/employee/dashboard', [EmployeeController::class, 'index'])
+    Route::get('/employee/dashboard', [ProgramController::class, 'index'])
         ->name('employee.dashboard');
+
+    Route::get('/employee/programs/{program}/feedback',
+        [FeedbackController::class, 'show'])
+        ->name('employee.programs.feedback');
+
+    Route::post('/employee/programs/{program}/feedback',
+        [FeedbackController::class, 'store'])
+        ->name('employee.programs.feedback.store');
 
 });
 
 // Admin protected routes
-Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+Route::middleware(['auth', 'admin'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function () {
 
-    Route::get('/dashboard', [AdminController::class, 'dashboard'])
-        ->name('dashboard');
+        Route::get('/dashboard', [\App\Http\Controllers\AdminController::class, 'dashboard'])
+            ->name('dashboard');
 
-});
+        Route::get('/programs/create', [ProgramController::class, 'create'])
+            ->name('programs.create');
+
+        Route::post('/programs', [ProgramController::class, 'store'])
+            ->name('programs.store');
+
+        Route::get('/programs/{program}', [ProgramController::class, 'showAdmin'])
+            ->name('programs.show');
+
+    });
 
 // Logout for both employee and admin
 Route::post('/logout', [EmployeeAuthController::class, 'logout'])
