@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    
+    'admin' => [
+    'name' => env('ADMIN_NAME', 'System Administrator'),
+    'office_id' => env('ADMIN_ID'),
+    'email' => env('ADMIN_EMAIL'),
+    'password' => env('ADMIN_PASSWORD'),
+],
+
 ];

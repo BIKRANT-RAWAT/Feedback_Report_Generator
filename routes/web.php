@@ -4,14 +4,16 @@
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Auth\EmployeeAuthController;
+use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\AdminController;
 
 // Main landing page
 Route::get('/', function () {
     return view('home');
 })->name('home');
 
-// Employee authentication routes
+// Employee authentication
 Route::middleware('guest')->group(function () {
 
     Route::get('/signup', [EmployeeAuthController::class, 'showSignup'])
@@ -28,11 +30,12 @@ Route::middleware('guest')->group(function () {
 
 });
 
-// Temporary admin login page
-// Actual authentication will be implemented in Step 4.
-Route::get('/admin/login', function () {
-    return view('auth.admin-login');
-})->name('admin.login');
+// Admin authentication
+Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])
+    ->name('admin.login');
+
+Route::post('/admin/login', [AdminAuthController::class, 'login'])
+    ->name('admin.login.store');
 
 // Employee protected routes
 Route::middleware(['auth', 'employee'])->group(function () {
@@ -42,7 +45,15 @@ Route::middleware(['auth', 'employee'])->group(function () {
 
 });
 
-// Logout
+// Admin protected routes
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+
+    Route::get('/dashboard', [AdminController::class, 'dashboard'])
+        ->name('dashboard');
+
+});
+
+// Logout for both employee and admin
 Route::post('/logout', [EmployeeAuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
