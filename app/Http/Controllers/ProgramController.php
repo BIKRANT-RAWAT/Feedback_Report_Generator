@@ -53,7 +53,10 @@ public function showAdmin(Program $program)
     $program->load([
         'feedbacks' => function ($query) {
             $query->with('user')->latest();
-        }
+        },
+        'reports' => function ($query) {
+            $query->with('generator')->latest();
+        },
     ]);
 
     $program->loadCount('feedbacks');
